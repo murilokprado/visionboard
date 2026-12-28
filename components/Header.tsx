@@ -1,10 +1,11 @@
 "use client";
 
-import { Download, Eraser, LayoutTemplate, Redo2, Undo2 } from "lucide-react";
+import { Download, Eraser, LayoutTemplate, Redo2, Send, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { fontFamily } from "@/lib/fonts";
 import { confirmDialog } from "@/lib/confirm";
 import { useLang, useT } from "@/lib/i18n";
+import { shareToStories } from "@/lib/share";
 import { exportBoardPNG } from "@/lib/stage";
 import { useBoard } from "@/lib/store";
 
@@ -17,6 +18,7 @@ export function Header() {
   const hasItems = useBoard((s) => s.items.length > 0);
   const { undo, redo, replaceItems } = useBoard.getState();
   const [exporting, setExporting] = useState(false);
+  const [sharing, setSharing] = useState(false);
 
   const btn =
     "flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-stone-700 hover:bg-stone-200/60 disabled:opacity-35 disabled:hover:bg-transparent";
@@ -42,7 +44,7 @@ export function Header() {
       <button className={btn} onClick={undo} disabled={!canUndo} title={`${t("undo")} (⌘Z)`} aria-label={t("undo")}>
         <Undo2 size={17} />
       </button>
-      <button className={btn} onClick={redo} disabled={!canRedo} title={`${t("redo")} (⌘⇧Z)`} aria-label={t("redo")}>
+      <button className={`${btn} hidden sm:flex`} onClick={redo} disabled={!canRedo} title={`${t("redo")} (⌘⇧Z)`} aria-label={t("redo")}>
         <Redo2 size={17} />
       </button>
       <button
@@ -75,6 +77,24 @@ export function Header() {
           </button>
         ))}
       </div>
+
+      <button
+        disabled={sharing || exporting}
+        onClick={async () => {
+          setSharing(true);
+          try {
+            await shareToStories(t);
+          } finally {
+            setSharing(false);
+          }
+        }}
+        title={t("shareStoriesTitle")}
+        aria-label={t("shareStoriesTitle")}
+        className="flex h-9 items-center gap-1.5 rounded-lg bg-gradient-to-tr from-amber-400 via-pink-500 to-fuchsia-600 px-3 text-sm font-semibold text-white shadow-sm hover:brightness-110 disabled:opacity-60"
+      >
+        <Send size={17} />
+        <span className="hidden sm:inline">{t("shareStories")}</span>
+      </button>
 
       <button
         disabled={exporting}

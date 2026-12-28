@@ -7,6 +7,7 @@ A simple drag-and-drop editor for making your 2027 vision board, in Portuguese (
 - 54 original stickers, including a 2026–27 trends set (wellness, coquette, travel & dreams, career & money), and several paper-style backgrounds.
 - Six starter templates and four board formats: classic, desktop wallpaper, phone wallpaper and square post.
 - Download the board as a high-resolution PNG.
+- Share straight to Instagram Stories from a phone: the **Stories** button opens the phone's share sheet with the 1080×1920 image (Instagram → Story). On a computer it downloads the image instead.
 
 ## Privacy
 

@@ -3,6 +3,8 @@
 import { itemFromPayload } from "./factory";
 import type { FormatKey } from "./formats";
 import { useLang } from "./i18n";
+import { confirmDialog } from "./confirm";
+import type { TKey } from "./i18n";
 import { buildForFormat, TEMPLATES } from "./templates";
 import { boardCenter } from "./stage";
 import { useBoard } from "./store";
@@ -73,4 +75,24 @@ export function relayoutForFormat(format: FormatKey): boolean {
   });
   s.applyLayout(format, items);
   return true;
+}
+
+/**
+ * Change the board format. A template board going to/from story is offered its
+ * designed layout for that shape (photos carried over), otherwise items are scaled.
+ */
+export async function switchFormat(format: FormatKey, t: (k: TKey) => string): Promise<void> {
+  const s = useBoard.getState();
+  if (format === s.format) return;
+  const storyChange = format === "phone" || s.format === "phone";
+  if (storyChange && s.templateId && s.items.length) {
+    const ok = await confirmDialog({
+      title: t(format === "phone" ? "relayoutTitleStory" : "relayoutTitle"),
+      message: t("relayoutMessage"),
+      confirmLabel: t("relayoutAction"),
+      cancelLabel: t("justResize"),
+    });
+    if (ok && relayoutForFormat(format)) return;
+  }
+  useBoard.getState().setFormat(format);
 }

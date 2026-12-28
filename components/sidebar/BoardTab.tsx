@@ -4,8 +4,7 @@ import { LayoutTemplate } from "lucide-react";
 import { BACKGROUNDS, FORMATS, type BackgroundKey, type FormatKey } from "@/lib/formats";
 import { useLang, useT, type TKey } from "@/lib/i18n";
 import { useBoard } from "@/lib/store";
-import { relayoutForFormat } from "@/lib/actions";
-import { confirmDialog } from "@/lib/confirm";
+import { switchFormat } from "@/lib/actions";
 import { TEMPLATES } from "@/lib/templates";
 import { applyTemplateById, FluidPreview } from "../TemplateGallery";
 
@@ -14,28 +13,10 @@ export function BoardTab() {
   const background = useBoard((s) => s.background);
   const setBackground = useBoard((s) => s.setBackground);
   const format = useBoard((s) => s.format);
-  const setFormat = useBoard((s) => s.setFormat);
   const showGrid = useBoard((s) => s.showGrid);
   const toggleGrid = useBoard((s) => s.toggleGrid);
   const lang = useLang((s) => s.lang);
   const setGalleryOpen = useBoard((s) => s.setGalleryOpen);
-
-  const changeFormat = async (k: FormatKey) => {
-    const s = useBoard.getState();
-    if (k === s.format) return;
-    // a template board going to/from story: offer the designed layout for that shape
-    const storyChange = k === "phone" || s.format === "phone";
-    if (storyChange && s.templateId && s.items.length) {
-      const ok = await confirmDialog({
-        title: t(k === "phone" ? "relayoutTitleStory" : "relayoutTitle"),
-        message: t("relayoutMessage"),
-        confirmLabel: t("relayoutAction"),
-        cancelLabel: t("justResize"),
-      });
-      if (ok && relayoutForFormat(k)) return;
-    }
-    setFormat(k);
-  };
 
   return (
     <div className="space-y-5">
@@ -108,7 +89,7 @@ export function BoardTab() {
             return (
               <button
                 key={k}
-                onClick={() => void changeFormat(k)}
+                onClick={() => void switchFormat(k, t)}
                 className={`flex items-center gap-2 rounded-xl p-2 text-left text-xs text-stone-700 ${
                   format === k ? "bg-white shadow ring-2 ring-pink-400" : "bg-white/50 hover:bg-white"
                 }`}

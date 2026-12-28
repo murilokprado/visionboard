@@ -13,7 +13,7 @@ export function ConfirmDialog() {
   useEffect(() => {
     if (!req) return;
     const previous = document.activeElement as HTMLElement | null;
-    cancelRef.current?.focus();
+    (cancelRef.current ?? cardRef.current?.querySelector<HTMLElement>("button"))?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -79,13 +79,15 @@ export function ConfirmDialog() {
           </div>
         </div>
         <div className="mt-6 flex justify-end gap-2">
-          <button
-            ref={cancelRef}
-            onClick={() => settleConfirm(false)}
-            className="rounded-lg px-4 py-2 text-sm font-semibold text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
-          >
-            {req.cancelLabel}
-          </button>
+          {req.cancelLabel && (
+            <button
+              ref={cancelRef}
+              onClick={() => settleConfirm(false)}
+              className="rounded-lg px-4 py-2 text-sm font-semibold text-stone-700 ring-1 ring-stone-300 hover:bg-stone-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400"
+            >
+              {req.cancelLabel}
+            </button>
+          )}
           <button
             onClick={() => settleConfirm(true)}
             className={`rounded-lg px-4 py-2 text-sm font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-400 focus-visible:ring-offset-2 ${
