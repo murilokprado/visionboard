@@ -3,7 +3,7 @@
 import type Konva from "konva";
 import { useEffect, useRef, useState } from "react";
 import { Layer, Line, Stage, Transformer } from "react-konva";
-import { addPayload, fillSlot, importPexelsPhoto } from "@/lib/actions";
+import { addPayload, fillSlot } from "@/lib/actions";
 import { BACKGROUNDS, FORMATS } from "@/lib/formats";
 import { useT } from "@/lib/i18n";
 import { stageHolder } from "@/lib/stage";
@@ -111,11 +111,6 @@ export default function Board() {
 
     const payload = parseDragPayload(e.dataTransfer.getData(DRAG_MIME));
     if (!payload) return;
-    if (payload.kind === "pexels" && slot) {
-      const up = await importPexelsPhoto(payload.id);
-      if (up) fillSlot(slot, up);
-      return;
-    }
     if (payload.kind === "upload" && slot) {
       const up = state.uploads.find((u) => u.id === payload.uploadId);
       if (up) fillSlot(slot, up);

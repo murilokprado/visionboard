@@ -6,7 +6,6 @@ import { useT } from "@/lib/i18n";
 import { useBoard } from "@/lib/store";
 import { filesToUploads, pickImageFiles } from "@/lib/upload";
 import { Draggable } from "./Draggable";
-import { PhotoSearch } from "./PhotoSearch";
 
 export function PhotosTab() {
   const t = useT();
@@ -70,7 +69,6 @@ export function PhotosTab() {
           ))}
         </div>
       )}
-      <PhotoSearch />
     </div>
   );
 }

@@ -8,9 +8,8 @@ Report it privately through GitHub instead: on this repository, go to **Security
 
 ## Scope
 
-Vision Board 2027 runs almost entirely in the browser. It has no accounts or database, and people's own photos never leave their device. The relevant areas are:
+Vision Board 2027 is a fully client-side app. It has no accounts, no backend and no data leaves the browser. The relevant areas are:
 
 - the HTTP security headers and Content-Security-Policy (`next.config.ts`);
 - how untrusted input is handled: uploaded images, drag-and-drop data and the saved board in IndexedDB (`lib/upload.ts` and `lib/sanitize.ts`);
-- the photo-search API routes (`app/api/photos/*`, `lib/pexels.ts`), which keep the Pexels key on the server, validate every parameter and only fetch images from `images.pexels.com`;
 - dependencies, which Dependabot and `npm audit` in CI keep up to date.
