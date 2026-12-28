@@ -3,6 +3,7 @@
 import { Download, Eraser, LayoutTemplate, Redo2, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { fontFamily } from "@/lib/fonts";
+import { confirmDialog } from "@/lib/confirm";
 import { useLang, useT } from "@/lib/i18n";
 import { exportBoardPNG } from "@/lib/stage";
 import { useBoard } from "@/lib/store";
@@ -47,7 +48,16 @@ export function Header() {
       <button
         className={`${btn} hidden sm:flex`}
         disabled={!hasItems}
-        onClick={() => window.confirm(t("clearConfirm")) && replaceItems([])}
+        onClick={async () => {
+          const ok = await confirmDialog({
+            title: t("clearTitle"),
+            message: t("clearMessage"),
+            confirmLabel: t("clearAction"),
+            cancelLabel: t("cancel"),
+            tone: "danger",
+          });
+          if (ok) replaceItems([]);
+        }}
         title={t("clear")}
       >
         <Eraser size={17} />

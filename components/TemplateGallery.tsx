@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Layer, Stage } from "react-konva";
 import { fontFamily } from "@/lib/fonts";
 import { BACKGROUNDS } from "@/lib/formats";
-import { useLang, useT, type Lang } from "@/lib/i18n";
+import { confirmDialog } from "@/lib/confirm";
+import { useLang, useT, type Lang, type TKey } from "@/lib/i18n";
 import { useBoard } from "@/lib/store";
 import { fitToFormat, TEMPLATES, type TemplateDef } from "@/lib/templates";
 import { BoardBackground, BoardThemeContext } from "./BoardBackground";
@@ -14,9 +15,17 @@ import { ItemNode } from "./items/ItemNode";
 const PREVIEW_W = 320;
 const PREVIEW_SCALE = PREVIEW_W / 1600;
 
-export function applyTemplateById(def: TemplateDef, confirmText: string): boolean {
+export async function applyTemplateById(def: TemplateDef, t: (k: TKey) => string): Promise<boolean> {
+  if (useBoard.getState().items.length) {
+    const ok = await confirmDialog({
+      title: t("templateTitle"),
+      message: t("templateMessage"),
+      confirmLabel: t("templateAction"),
+      cancelLabel: t("cancel"),
+    });
+    if (!ok) return false;
+  }
   const s = useBoard.getState();
-  if (s.items.length && !window.confirm(confirmText)) return false;
   s.applyTemplate(fitToFormat(def.build(useLang.getState().lang), s.format), def.background);
   return true;
 }
@@ -111,11 +120,11 @@ export function TemplateGallery() {
               key={def.id}
               role="button"
               tabIndex={0}
-              onClick={() => applyTemplateById(def, t("templateConfirm")) && setOpen(false)}
-              onKeyDown={(e) => {
+              onClick={async () => (await applyTemplateById(def, t)) && setOpen(false)}
+              onKeyDown={async (e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  if (applyTemplateById(def, t("templateConfirm"))) setOpen(false);
+                  if (await applyTemplateById(def, t)) setOpen(false);
                 }
               }}
               aria-label={`${t("useTemplate")} ${i + 1}`}

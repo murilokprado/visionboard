@@ -74,7 +74,8 @@ export type DragPayload =
   | { kind: "placeholder" }
   | { kind: "text"; preset: string; text?: string }
   | { kind: "ransom"; text: string }
-  | { kind: "sticker"; name: string };
+  | { kind: "sticker"; name: string }
+  | { kind: "pexels"; id: number };
 
 export const DRAG_MIME = "application/x-visionboard";
 

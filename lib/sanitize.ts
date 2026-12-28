@@ -63,6 +63,8 @@ export function parseDragPayload(raw: string): DragPayload | null {
     }
     case "placeholder":
       return { kind: "placeholder" };
+    case "pexels":
+      return Number.isSafeInteger(data.id) && (data.id as number) > 0 ? { kind: "pexels", id: data.id as number } : null;
     case "text": {
       if (typeof data.preset !== "string" || !Object.hasOwn(TEXT_PRESETS, data.preset)) return null;
       const text = data.text === undefined ? undefined : str(data.text, MAX_TEXT);

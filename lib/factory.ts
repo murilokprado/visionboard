@@ -176,5 +176,7 @@ export function itemFromPayload(
       const h = def.h;
       return { ...base(x - w / 2, y - h / 2), type: "sticker", sticker: def.name, width: w, height: h };
     }
+    case "pexels":
+      return null; // imported asynchronously first, see importPexelsPhoto in lib/actions.ts
   }
 }

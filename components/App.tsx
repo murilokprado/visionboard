@@ -9,6 +9,8 @@ import { Header } from "./Header";
 import { PropertiesBar } from "./PropertiesBar";
 import { Sidebar } from "./Sidebar";
 import { TemplateGallery } from "./TemplateGallery";
+import { ConfirmDialog } from "./ConfirmDialog";
+import { useConfirm } from "@/lib/confirm";
 
 const GALLERY_SEEN_KEY = "vb-gallery-seen";
 
@@ -47,7 +49,7 @@ export default function App() {
     const onKey = (e: KeyboardEvent) => {
       if (isTyping(e.target)) return;
       const s = useBoard.getState();
-      if (s.galleryOpen) return;
+      if (s.galleryOpen || useConfirm.getState().request) return;
       const mod = e.metaKey || e.ctrlKey;
       if (mod && e.key.toLowerCase() === "z") {
         e.preventDefault();
@@ -99,6 +101,7 @@ export default function App() {
         </main>
       </div>
       <TemplateGallery />
+      <ConfirmDialog />
     </div>
   );
 }

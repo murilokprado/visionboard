@@ -39,11 +39,11 @@ export function BoardTab() {
               tabIndex={0}
               aria-label={`${t("useTemplate")} ${i + 1}`}
               title={t("useTemplate")}
-              onClick={() => applyTemplateById(def, t("templateConfirm"))}
+              onClick={() => void applyTemplateById(def, t)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  applyTemplateById(def, t("templateConfirm"));
+                  void applyTemplateById(def, t);
                 }
               }}
               className="block w-full cursor-pointer overflow-hidden rounded-lg shadow-sm ring-1 ring-black/10 outline-none transition hover:-translate-y-0.5 hover:shadow-md hover:ring-2 hover:ring-pink-400 focus-visible:ring-2 focus-visible:ring-pink-400"
