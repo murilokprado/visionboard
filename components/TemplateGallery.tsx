@@ -8,12 +8,10 @@ import { BACKGROUNDS } from "@/lib/formats";
 import { confirmDialog } from "@/lib/confirm";
 import { useLang, useT, type Lang, type TKey } from "@/lib/i18n";
 import { useBoard } from "@/lib/store";
-import { fitToFormat, TEMPLATES, type TemplateDef } from "@/lib/templates";
+import { buildForFormat, TEMPLATES, type TemplateDef } from "@/lib/templates";
 import { BoardBackground, BoardThemeContext } from "./BoardBackground";
 import { ItemNode } from "./items/ItemNode";
 
-const PREVIEW_W = 320;
-const PREVIEW_SCALE = PREVIEW_W / 1600;
 
 export async function applyTemplateById(def: TemplateDef, t: (k: TKey) => string): Promise<boolean> {
   if (useBoard.getState().items.length) {
@@ -26,22 +24,26 @@ export async function applyTemplateById(def: TemplateDef, t: (k: TKey) => string
     if (!ok) return false;
   }
   const s = useBoard.getState();
-  s.applyTemplate(fitToFormat(def.build(useLang.getState().lang), s.format), def.background);
+  s.applyTemplate(buildForFormat(def, useLang.getState().lang, s.format), def.background, def.id);
   return true;
 }
 
-export function TemplatePreview({ def, lang, width = PREVIEW_W }: { def: TemplateDef; lang: Lang; width?: number }) {
+const LANDSCAPE = { w: 1600, h: 1100 };
+const STORY = { w: 1080, h: 1920 };
+
+export function TemplatePreview({ def, lang, width, story = false }: { def: TemplateDef; lang: Lang; width: number; story?: boolean }) {
   const fontsVersion = useBoard((s) => s.fontsVersion);
   // rebuild once fonts load: word strips are sized by measuring their text
   const items = useMemo(() => {
     void fontsVersion;
-    return def.build(lang);
-  }, [def, lang, fontsVersion]);
-  const scale = (width / PREVIEW_W) * PREVIEW_SCALE;
+    return story ? def.story(lang) : def.build(lang);
+  }, [def, lang, fontsVersion, story]);
+  const size = story ? STORY : LANDSCAPE;
+  const scale = width / size.w;
   return (
-    <Stage width={1600 * scale} height={1100 * scale} scaleX={scale} scaleY={scale} listening={false}>
+    <Stage width={size.w * scale} height={size.h * scale} scaleX={scale} scaleY={scale} listening={false}>
       <Layer listening={false}>
-        <BoardBackground bgKey={def.background} w={1600} h={1100} />
+        <BoardBackground bgKey={def.background} w={size.w} h={size.h} />
       </Layer>
       <Layer key={fontsVersion} listening={false}>
         <BoardThemeContext.Provider value={{ dark: BACKGROUNDS[def.background].dark }}>
@@ -54,8 +56,9 @@ export function TemplatePreview({ def, lang, width = PREVIEW_W }: { def: Templat
   );
 }
 
-/** Preview that fills the width of its container. */
+/** Preview that fills the width of its container; tall story previews when the board is in story format. */
 export function FluidPreview({ def, lang }: { def: TemplateDef; lang: Lang }) {
+  const story = useBoard((s) => s.format === "phone");
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   useEffect(() => {
@@ -66,8 +69,8 @@ export function FluidPreview({ def, lang }: { def: TemplateDef; lang: Lang }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={ref} className={`pointer-events-none block w-full ${width ? "" : "min-h-40"}`} style={width ? { height: (width * 11) / 16 } : undefined}>
-      {width > 0 && <TemplatePreview def={def} lang={lang} width={width} />}
+    <div ref={ref} className={`pointer-events-none block w-full ${width ? "" : "min-h-40"}`} style={width ? { height: story ? (width * 16) / 9 : (width * 11) / 16 } : undefined}>
+      {width > 0 && <TemplatePreview def={def} lang={lang} width={width} story={story} />}
     </div>
   );
 }
@@ -77,6 +80,7 @@ export function TemplateGallery() {
   const lang = useLang((s) => s.lang);
   const open = useBoard((s) => s.galleryOpen);
   const setOpen = useBoard((s) => s.setGalleryOpen);
+  const story = useBoard((s) => s.format === "phone");
 
   useEffect(() => {
     if (!open) return;
@@ -114,7 +118,11 @@ export function TemplateGallery() {
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 auto-rows-max grid-cols-1 gap-5 overflow-y-auto p-5 sm:grid-cols-2 sm:p-7 md:grid-cols-3">
+        <div
+          className={`grid min-h-0 flex-1 auto-rows-max gap-5 overflow-y-auto p-5 sm:p-7 ${
+            story ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6" : "grid-cols-1 sm:grid-cols-2 md:grid-cols-3"
+          }`}
+        >
           {TEMPLATES.map((def, i) => (
             <div
               key={def.id}

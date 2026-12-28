@@ -38,6 +38,10 @@ export default function App() {
     let stop: (() => void) | undefined;
     loadPersisted().then((data) => {
       useBoard.getState().hydrate(data ?? {});
+      // first visit on a phone: start in the story format, where templates have a vertical design
+      if (!data && window.matchMedia("(max-width: 767px)").matches) {
+        useBoard.setState({ format: "phone" });
+      }
       stop = startAutosave();
       maybeOpenGalleryOnFirstVisit();
     });

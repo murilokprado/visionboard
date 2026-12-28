@@ -4,12 +4,15 @@ import { create } from "zustand";
 import { get as idbGet, set as idbSet } from "idb-keyval";
 import { BACKGROUNDS, FORMATS, type BackgroundKey, type FormatKey } from "./formats";
 import { isOwnKey, sanitizeItems, sanitizeUploads } from "./sanitize";
+import { TEMPLATE_IDS, type TemplateId } from "./templates";
 import { uid, type Item, type ItemPatch, type Upload } from "./types";
 
 interface Snapshot {
   items: Item[];
   background: BackgroundKey;
   format: FormatKey;
+  /** which template the board started from, so it can be re-laid out for another format */
+  templateId: TemplateId | null;
 }
 
 interface BoardState extends Snapshot {
@@ -35,7 +38,9 @@ interface BoardState extends Snapshot {
   setFormat: (f: FormatKey) => void;
   toggleGrid: () => void;
   replaceItems: (items: Item[]) => void;
-  applyTemplate: (items: Item[], background: BackgroundKey) => void;
+  applyTemplate: (items: Item[], background: BackgroundKey, templateId: TemplateId) => void;
+  /** switch format and replace the items in one undo step (template re-layout) */
+  applyLayout: (format: FormatKey, items: Item[]) => void;
   galleryOpen: boolean;
   setGalleryOpen: (open: boolean) => void;
   undo: () => void;
@@ -51,7 +56,7 @@ const COALESCE_MS = 350;
 let lastPush = 0;
 
 function snapshot(s: Snapshot): Snapshot {
-  return { items: s.items, background: s.background, format: s.format };
+  return { items: s.items, background: s.background, format: s.format, templateId: s.templateId };
 }
 
 /** Returns history fields for a mutation. Rapid successive changes collapse into one undo step. */
@@ -69,6 +74,7 @@ export const useBoard = create<BoardState>((set) => ({
   items: [],
   background: "paper",
   format: "landscape",
+  templateId: null,
   uploads: [],
   selectedIds: [],
   editingId: null,
@@ -185,11 +191,17 @@ export const useBoard = create<BoardState>((set) => ({
 
   toggleGrid: () => set((s) => ({ showGrid: !s.showGrid })),
 
-  replaceItems: (items) => set((s) => ({ ...historyFor(s), items, selectedIds: [] })),
+  replaceItems: (items) =>
+    set((s) => ({ ...historyFor(s), items, selectedIds: [], ...(items.length === 0 ? { templateId: null } : {}) })),
 
-  applyTemplate: (items, background) => {
+  applyTemplate: (items, background, templateId) => {
     lastPush = 0; // always its own undo step
-    set((s) => ({ ...historyFor(s), items, background, selectedIds: [], editingId: null }));
+    set((s) => ({ ...historyFor(s), items, background, templateId, selectedIds: [], editingId: null }));
+  },
+
+  applyLayout: (format, items) => {
+    lastPush = 0;
+    set((s) => ({ ...historyFor(s), format, items, selectedIds: [], editingId: null }));
   },
 
   galleryOpen: false,
@@ -234,6 +246,7 @@ export const useBoard = create<BoardState>((set) => ({
       items: sanitizeItems(data.items),
       background: isOwnKey(BACKGROUNDS, data.background) ? data.background : "paper",
       format: isOwnKey(FORMATS, data.format) ? data.format : "landscape",
+      templateId: (TEMPLATE_IDS as readonly unknown[]).includes(data.templateId) ? (data.templateId as TemplateId) : null,
       uploads: sanitizeUploads(data.uploads),
       hydrated: true,
     })),
@@ -246,6 +259,7 @@ interface PersistedState {
   items: Item[];
   background: BackgroundKey;
   format: FormatKey;
+  templateId?: TemplateId | null;
   uploads: Upload[];
 }
 
@@ -269,7 +283,8 @@ export function startAutosave(): () => void {
       s.items === prev.items &&
       s.uploads === prev.uploads &&
       s.background === prev.background &&
-      s.format === prev.format
+      s.format === prev.format &&
+      s.templateId === prev.templateId
     )
       return;
     if (saveTimer) clearTimeout(saveTimer);
@@ -279,6 +294,7 @@ export function startAutosave(): () => void {
         items: s.items,
         background: s.background,
         format: s.format,
+        templateId: s.templateId,
         uploads: s.uploads,
       };
       idbSet(DB_KEY, data).catch((err) => console.warn("Autosave failed", err));

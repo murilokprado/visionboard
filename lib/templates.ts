@@ -365,6 +365,200 @@ function neutral(lang: Lang): Item[] {
   ];
 }
 
+// ---------- story versions: designed on a 1080×1920 grid ----------
+// Instagram covers roughly the top 220px (profile bar) and bottom 260px (reply box),
+// so those bands only hold decoration. Text is ≥ 40px so it reads full-screen on a phone.
+
+function teenStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.teen[lang];
+  return [
+    sticker("gold-heart", 70, 110, -10, 0.9),
+    sticker("sparkle", 480, 120, 0, 0.8),
+    sticker("smiley", 880, 80, 0, 0.9),
+
+    ransom("vision\nboard", 50, 236, 84, 2027, -2),
+    ransom("2027", 620, 250, 110, 77, 3),
+    sticker("flower", 920, 420, -8, 0.7),
+
+    slot(60, 530, 440, 400, "polaroid", -4, T.caption),
+    sticker("pushpin", 250, 500, -12, 1),
+    makeText("affirmation", 570, 500, lang, T.family, { width: 460, fontSize: 44, fill: "#8ea7c7" }),
+    makeText("serif", 570, 716, lang, T.money, { width: 460, fontSize: 44, align: "left" }),
+    slot(600, 830, 410, 290, "tape", 3),
+
+    ransom(T.travels, 70, 1030, 70, 11, -2),
+    sticker("plane", 400, 1000, -12, 0.7),
+    slot(60, 1150, 460, 360, "shadow"),
+    makeText("typewriter", 580, 1150, lang, T.iam, { width: 450, fontSize: 40, background: null, align: "center" }),
+    makeText("script", 570, 1320, lang, T.dream, { width: 470, fontSize: 56, fill: "#e86a9a", align: "center" }),
+    slot(620, 1460, 380, 190, "gold", -3),
+    makeText("headline", 60, 1530, lang, T.health, { width: 470, fontSize: 112 }),
+
+    sticker("heart-face", 120, 1700, 8, 0.9),
+    sticker("star-face", 820, 1720, 10, 0.8),
+  ];
+}
+
+function womanStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.woman[lang];
+  const rose = "#b0577a";
+  const ink = "#3b2a22";
+  return [
+    sticker("sparkle", 110, 130, 0, 0.7),
+    sticker("gold-heart", 900, 110, -12, 0.9),
+
+    ransom(T.title, 200, 236, 110, 2701, -2, "pastel"),
+
+    slot(60, 420, 500, 380, "gold", -2),
+    makeText("serif", 620, 420, lang, T.career, { fontStyle: "italic", fontSize: 56, width: 410, fill: ink, align: "left" }),
+    slot(650, 640, 350, 290, "polaroid", 4, T.caption),
+    sticker("flower", 540, 790, -10, 0.8),
+    makeText("script", 50, 870, lang, T.quote, { font: "homemade", fontSize: 42, width: 580, fill: "#8a4a5e", lineHeight: 1.4 }),
+
+    slot(60, 1060, 450, 330, "shadow"),
+    makeText("typewriter", 580, 1060, lang, T.money, { fontSize: 37, width: 470, background: "#ffffff" }),
+    makeText("headline", 570, 1150, lang, T.wellness, { font: "playfair", fontSize: 66, width: 490, letterSpacing: 4, fill: ink }),
+    makeText("typewriter", 560, 1240, lang, T.routine, { fontSize: 27, width: 500, background: null, align: "center", fill: "#6b4a3a" }),
+    slot(610, 1330, 400, 290, "gold", 3),
+    makeText("serif", 60, 1420, lang, T.iam, { font: "dmSerif", fontSize: 48, width: 500, fill: rose, align: "left" }),
+    makeText("script", 60, 1555, lang, T.family, { fontSize: 58, width: 500, fill: rose, align: "left" }),
+
+    sticker("ticket", 110, 1720, -6, 0.9),
+    sticker("lips", 840, 1690, 12, 1),
+  ];
+}
+
+function manStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.man[lang];
+  const light = "#f5f2ea";
+  const gold = "#d4af5a";
+  return [
+    sticker("check", 90, 120, 0, 0.8),
+    sticker("plane", 860, 100, 10, 0.8),
+
+    makeText("headline", 50, 232, lang, T.discipline, { fontSize: 104, width: 980, fill: light, letterSpacing: 2 }),
+
+    slot(50, 480, 560, 400, "shadow"),
+    ransom(T.title, 640, 500, 76, 1984, -2, "mono"),
+    sticker("dumbbell-dark", 690, 790, 0, 0.9),
+
+    makeText("affirmation", 50, 910, lang, T.business, { font: "archivo", fontSize: 52, width: 560, fill: gold }),
+    slot(690, 880, 320, 250, "polaroid", 4, T.caption),
+    sticker("laptop", 470, 1010, 6, 0.65),
+    slot(50, 1070, 560, 350, "tape", -2),
+    makeText("headline", 650, 1290, lang, T.gym, { fontSize: 76, width: 400, fill: light }),
+
+    makeText("typewriter", 50, 1460, lang, T.iam, {
+      font: "spaceMono",
+      fontStyle: "bold",
+      fontSize: 40,
+      width: 540,
+      background: light,
+      fill: "#111111",
+    }),
+    makeText("affirmation", 620, 1460, lang, T.money, { font: "archivo", fontSize: 52, width: 420, fill: gold }),
+
+    sticker("trophy", 110, 1700, 6, 0.9),
+    sticker("car", 560, 1720, 0, 1),
+  ];
+}
+
+function mindfulStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.mindful[lang];
+  const W = "#ffffff";
+  const C = "#fbf3df";
+  const orange = "#e8552b";
+  const green = "#3f9b3a";
+  return [
+    sticker("sun", 90, 100, 0, 0.7),
+    sticker("doodle-heart", 900, 110, 10, 0.8),
+
+    // MIND
+    strip(lang, 60, 236, T.mind, { font: "archivo", size: 120, fill: "#e9a21a", bg: "#fff6dc", rot: -1 }),
+    slot(650, 240, 370, 290, "plain", -2),
+    strip(lang, 60, 410, T.power, { font: "archivo", size: 64, fill: "#141414", bg: W, lh: 0.95 }),
+    strip(lang, 360, 410, T.silence, { font: "playfair", size: 46, fill: "#2b2622", bg: C, style: "italic", rot: 2 }),
+    strip(lang, 360, 560, T.mindfulness, { font: "dmSerif", size: 56, fill: "#141414", bg: W }),
+    strip(lang, 50, 650, T.growth, { font: "archivo", size: 42, fill: orange, bg: W, rot: -1 }),
+    strip(lang, 560, 722, T.acceptance, { font: "inter", size: 48, fill: "#d27fb0", bg: W, style: "bold" }),
+
+    // BODY
+    strip(lang, 520, 812, T.body, { font: "archivo", size: 110, fill: "#ff8a1f", bg: "#fff6dc", rot: 1 }),
+    slot(50, 810, 430, 330, "plain", 2),
+    strip(lang, 530, 980, T.health, { font: "inter", size: 56, fill: green, bg: W, style: "bold" }),
+    strip(lang, 520, 1066, T.selfcare, { font: "dmSerif", size: 72, fill: "#141414", bg: C, rot: -1 }),
+    strip(lang, 50, 1176, T.move, { font: "playfair", size: 44, fill: "#2b2622", bg: C, style: "italic", align: "center", rot: -2 }),
+    strip(lang, 320, 1190, T.resilience, { font: "inter", size: 46, fill: orange, bg: W, style: "bold", rot: -1 }),
+
+    // SPIRIT
+    strip(lang, 60, 1310, T.spirit, { font: "archivo", size: 100, fill: "#8b8a52", bg: W, rot: -1 }),
+    slot(700, 1300, 320, 320, "plain", 1),
+    strip(lang, 60, 1450, T.friendship, { font: "archivo", size: 62, fill: "#141414", bg: W, rot: -1 }),
+    strip(lang, 60, 1556, T.purpose, { font: "inter", size: 46, fill: "#3f74bf", bg: W, style: "bold" }),
+
+    sticker("rainbow", 420, 1700, -8, 0.9),
+    sticker("paperclip", 900, 1680, 20, 0.9),
+  ];
+}
+
+function boldStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.bold[lang];
+  const W = "#ffffff";
+  return [
+    sticker("star-face", 90, 100, 12, 0.7),
+    sticker("sparkle", 920, 110, 0, 0.8),
+
+    ransom(T.traveling, 50, 236, 56, 314, -3),
+    strip(lang, 600, 246, T.moneyFlows, { font: "archivo", size: 40, fill: "#1d1b19", bg: "#f7a1c4", align: "center", rot: -5 }),
+
+    strip(lang, 230, 380, T.year, { font: "dmSerif", size: 200, fill: "#f4f4f6", bg: "#151515", ls: 6, rot: -1 }),
+    strip(lang, 180, 716, T.vision, { font: "abril", size: 170, fill: "#c9962b", bg: null, ls: 4 }),
+    strip(lang, 230, 920, T.sub, { font: "archivo", size: 40, fill: "#151515", bg: null, ls: 4 }),
+
+    slot(50, 1010, 480, 330, "tape", -1),
+    strip(lang, 80, 1030, T.italy, { font: "spaceMono", size: 40, fill: "#1d1b19", bg: W, style: "bold", ls: 8, rot: -2 }),
+    strip(lang, 300, 1290, T.energy, { font: "archivo", size: 48, fill: "#e8572a", bg: "#fff6dc", rot: 3 }),
+    slot(580, 1010, 450, 310, "shadow", 1),
+    strip(lang, 610, 1030, T.letsGo, { font: "archivo", size: 40, fill: W, bg: "#151515", lh: 1 }),
+
+    ransom(T.money, 60, 1390, 66, 52, 2),
+    strip(lang, 80, 1500, T.million, { font: "spaceMono", size: 40, fill: "#1d1b19", bg: "#e5efc6", style: "bold" }),
+    strip(lang, 640, 1350, T.health, { font: "archivo", size: 60, fill: "#c0392b", bg: W, align: "center", rot: -6, lh: 1 }),
+    strip(lang, 620, 1530, T.boss, { font: "marker", size: 60, fill: "#151515", bg: null, rot: -6 }),
+    strip(lang, 80, 1574, T.manifest, { font: "caveat", size: 72, fill: "#1f3d73", bg: W, style: "bold", rot: -6 }),
+
+    sticker("watch", 130, 1700, 14, 0.9),
+    sticker("dumbbell-dark", 470, 1730, 0, 0.8),
+    sticker("house", 860, 1700, 6, 0.9),
+  ];
+}
+
+function neutralStory(lang: Lang): Item[] {
+  const T = TEMPLATE_TEXT.neutral[lang];
+  const brown = "#6b4a2e";
+  return [
+    // a full-bleed collage: the outer rows sit partly under Instagram's bars on purpose
+    slot(20, 40, 510, 500, "torn", -1),
+    slot(550, 30, 510, 520, "torn", 1),
+    slot(20, 590, 500, 480, "torn", 1),
+    slot(560, 610, 500, 460, "torn", -1),
+    slot(20, 1130, 520, 500, "torn", 1),
+    slot(560, 1140, 500, 490, "torn", -1.5),
+    slot(20, 1680, 500, 220, "torn", -1),
+    slot(540, 1690, 520, 210, "torn", 1),
+
+    strip(lang, 110, 600, T.vision, { font: "playfair", size: 200, fill: brown, bg: "#ffffff", rot: -1 }),
+    strip(lang, 230, 926, T.board, { font: "playfair", size: 200, fill: brown, bg: "#ffffff", style: "italic", rot: 1 }),
+    strip(lang, 700, 1262, T.year, { font: "playfair", size: 100, fill: brown, bg: "#ffffff", rot: -1 }),
+
+    sticker("paper-flower", 440, 500, 10, 1.1),
+    sticker("paper-flower", 920, 560, -8, 1),
+    sticker("paper-flower", -20, 1060, 20, 1),
+    sticker("paper-flower", 960, 1080, -15, 0.9),
+    sticker("paper-flower", 470, 1600, 5, 0.9),
+  ];
+}
+
 export type TemplateId = "teen" | "woman" | "man" | "mindful" | "bold" | "neutral";
 
 export interface TemplateDef {
@@ -373,19 +567,28 @@ export interface TemplateDef {
   accent: string;
   /** designed on the 1600×1100 grid */
   build: (lang: Lang) => Item[];
+  /** designed on the 1080×1920 story grid */
+  story: (lang: Lang) => Item[];
 }
 
 export const TEMPLATES: TemplateDef[] = [
-  { id: "teen", background: "paper", accent: "#f08ab0", build: teen },
-  { id: "woman", background: "blush", accent: "#d9a35b", build: woman },
-  { id: "man", background: "charcoal", accent: "#2a2b2e", build: man },
-  { id: "mindful", background: "poster", accent: "#2b7fd4", build: mindful },
-  { id: "bold", background: "white", accent: "#c9962b", build: bold },
-  { id: "neutral", background: "linen", accent: "#6b4a2e", build: neutral },
+  { id: "teen", background: "paper", accent: "#f08ab0", build: teen, story: teenStory },
+  { id: "woman", background: "blush", accent: "#d9a35b", build: woman, story: womanStory },
+  { id: "man", background: "charcoal", accent: "#2a2b2e", build: man, story: manStory },
+  { id: "mindful", background: "poster", accent: "#2b7fd4", build: mindful, story: mindfulStory },
+  { id: "bold", background: "white", accent: "#c9962b", build: bold, story: boldStory },
+  { id: "neutral", background: "linen", accent: "#6b4a2e", build: neutral, story: neutralStory },
 ];
 
-/** Stretch a 1600×1100 layout to another board format. */
-export function fitToFormat(items: Item[], format: FormatKey): Item[] {
+export const TEMPLATE_IDS = TEMPLATES.map((t) => t.id);
+
+/**
+ * Build a template for a board format. Stories get their own vertical design;
+ * desktop and square scale the landscape design.
+ */
+export function buildForFormat(def: TemplateDef, lang: Lang, format: FormatKey): Item[] {
+  if (format === "phone") return def.story(lang);
+  const items = def.build(lang);
   if (format === "landscape") return items;
   const f = FORMATS[format];
   const sx = f.w / 1600;
