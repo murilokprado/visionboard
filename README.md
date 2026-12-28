@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Vision Board 2027
 
-## Getting Started
+A simple drag-and-drop editor for making your 2027 vision board, in Portuguese (PT-BR) or English.
 
-First, run the development server:
+- Drop in your photos and fill ready-made photo slots, with frames: polaroid, gold, tape, torn paper and more.
+- Add cut-out "magazine" letters, affirmations and text in 11 fonts.
+- 30 original stickers and several paper-style backgrounds.
+- Six starter templates and four board formats: classic, desktop wallpaper, phone wallpaper and square post.
+- Download the board as a high-resolution PNG.
+
+## Privacy
+
+Everything happens **in your browser**. There's no account, no server and no upload:
+
+- Your photos and board are saved only in this browser's local storage (IndexedDB).
+- Photos are re-encoded when you add them, which removes metadata such as GPS location.
+- The app makes no requests to third-party services. Fonts are self-hosted.
+
+## Development
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint
+npm run typecheck
+npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Requires Node.js 22 or newer.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Stack: Next.js (App Router), React, [Konva](https://konvajs.org/) / react-konva for the canvas, zustand for state, idb-keyval for persistence, and Tailwind CSS.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy
 
-## Learn More
+The project is set up for [Vercel](https://vercel.com):
 
-To learn more about Next.js, take a look at the following resources:
+1. Import this repository at <https://vercel.com/new>.
+2. Keep the defaults: Next.js is detected automatically, and no environment variables are needed.
+3. Every push to `main` deploys to production, and pull requests get preview URLs.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Security headers (CSP, HSTS, frame protection and others) are configured in `next.config.ts`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Security
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See [SECURITY.md](SECURITY.md).
