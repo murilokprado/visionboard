@@ -1,5 +1,6 @@
 import type Konva from "konva";
 import { FORMATS } from "./formats";
+import { countEvent } from "./metrics";
 import { useBoard } from "./store";
 
 /** The live Konva stage, set by <Board />, used by the header to export. */
@@ -78,5 +79,7 @@ export function downloadBlob(blob: Blob, name = boardFileName()) {
 
 export async function exportBoardPNG(): Promise<void> {
   const blob = await renderBoardBlob();
-  if (blob) downloadBlob(blob);
+  if (!blob) return;
+  downloadBlob(blob);
+  countEvent({ name: "download", format: useBoard.getState().format });
 }

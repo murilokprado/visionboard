@@ -3,6 +3,7 @@
 import { switchFormat } from "./actions";
 import { confirmDialog } from "./confirm";
 import type { TKey } from "./i18n";
+import { countEvent } from "./metrics";
 import { downloadBlob, renderBoardBlob } from "./stage";
 import { useBoard } from "./store";
 
@@ -66,6 +67,7 @@ export async function shareToStories(t: (k: TKey) => string): Promise<void> {
     if (!ok) return;
     result = await shareFile(file);
   }
+  if (result === "shared") countEvent({ name: "share_story", format: useBoard.getState().format });
   if (result === "failed") {
     downloadBlob(blob, STORY_FILE);
     await confirmDialog({ title: t("shareFailedTitle"), message: t("shareFailedMessage"), confirmLabel: "OK" });
