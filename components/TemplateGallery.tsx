@@ -7,6 +7,7 @@ import { fontFamily } from "@/lib/fonts";
 import { BACKGROUNDS } from "@/lib/formats";
 import { confirmDialog } from "@/lib/confirm";
 import { useLang, useT, type Lang, type TKey } from "@/lib/i18n";
+import { countEvent } from "@/lib/metrics";
 import { useBoard } from "@/lib/store";
 import { buildForFormat, TEMPLATES, type TemplateDef } from "@/lib/templates";
 import { BoardBackground, BoardThemeContext } from "./BoardBackground";
@@ -25,6 +26,7 @@ export async function applyTemplateById(def: TemplateDef, t: (k: TKey) => string
   }
   const s = useBoard.getState();
   s.applyTemplate(buildForFormat(def, useLang.getState().lang, s.format), def.background, def.id);
+  countEvent({ name: "template", id: def.id, format: s.format });
   return true;
 }
 
