@@ -10,9 +10,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@upstash/ratelimit": "^2.2.4",
-    "@upstash/redis": "^1.41.1",
-    "@vercel/analytics": "^2.0.1",
     "idb-keyval": "^6.3.0",
     "konva": "^10.14.0",
     "lucide-react": "^1.96.0",

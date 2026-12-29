@@ -1,4 +1,3 @@
-import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { inter } from "@/lib/fonts";
 import "./globals.css";
@@ -37,11 +36,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className="h-full antialiased">
-      <body className={`${inter.className} min-h-full`}>
-        {children}
-        {/* the analytics script is served by Vercel only (/_vercel/insights) */}
-        {process.env.VERCEL && <Analytics />}
-      </body>
+      <body className={`${inter.className} min-h-full`}>{children}</body>
     </html>
   );
 }
